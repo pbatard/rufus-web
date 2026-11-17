@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <?
-$latest_version = "4.15";
-$latest_date = "2026.06.30";
+$latest_version = "4.16";
+$latest_date = "2026.11.17";
 $x64_size = 1.9;
 $x86_size = 1.8;
 $arm64_size = 5.2;
@@ -459,17 +459,17 @@ document.addEventListener("DOMContentLoaded", function(event) {
 		<h2><?= /* You are encouraged to append the translation for "(in English)" after "Changelog" as it is only available in English */ _("Changelog");?></h2>
 		<ul dir="<?= $dir;?>">
 			<li><?= $full_version;?><ul dir="<?= $dir;?>">
-				<li><span dir="ltr">Add RISC-V 64 support to <a target="_blank" href="https://github.com/pbatard/uefi-ntfs">UEFI:NTFS</a>.</span></li>
-				<li><span dir="ltr">Improve the guards for using the <i>"silent"</i> Windows installation option.</span></li>
-				<li><span dir="ltr">Improve the ability to cancel during write retries.</span></li>
-				<li><span dir="ltr">Improve progress reporting for compressed image extraction.</span></li>
-				<li><span dir="ltr">Fix unrestricted XML entity expansion and integer overflow in ezxml parser (courtesy of <b>Eric Sadowski</b>).</span></li>
-				<li><span dir="ltr">Fix <i>"silent"</i> Windows installation failing at 75% in most cases.</span></li>
-				<li><span dir="ltr">Fix a crash during boot when using <a target="_blank" href="https://github.com/pbatard/uefi-ntfs">UEFI:NTFS</a> on Snapdragon X based ARM64 platforms.</span></li>
-				<li><span dir="ltr">Fix first WUE option always being checked by default.</span></li>
-				<li><span dir="ltr">Fix an infinite loop when using Windows ISOs that contain multiple WIMs.</span></li>
-				<li><span dir="ltr">Fix <i>"Enable runtime UEFI media validation"</i> checkbox not always being properly enabled.</span></li>
-				<li><span dir="ltr">Other WUE improvements/fixes for OneDrive removal and username validation (with thanks to <b>@christian8641</b>).</span></li>
+				<li><span dir="ltr">Finally work around the <a target="_blank" href="https://github.com/pbatard/AmiNtfsBug">AMI NTFS driver bug</a>, so that runtime UEFI media validation can work on the millions of PCs that AMI screwed up.</span></li>
+				<li><span dir="ltr">Finally report USB 3.2+ devices. (USB 3.2 = 20 Gbps, USB 4.0 = 40 Gpbs, USB 4.1 = 80 Gbps — See, USB Forum, it's really NOT that hard!)</span></li>
+				<li><span dir="ltr">Fix CA 2023 files not being taken into account during runtime UEFI media validation.</span></li>
+				<li><span dir="ltr">Fix <i>"Silent"</i> installation option being potentially applied even when all dependencies aren't met.</span></li>
+				<li><span dir="ltr">Fix WUE timezone duplication for non English locales and reinstate the use of dots in local usernames.</span></li>
+				<li><span dir="ltr">Add classic right click context menu restoration to the <i>QoL improvements</i> option (courtesy of <b>Frédéric Lachapelle</b>).</span></li>
+				<li><span dir="ltr">Drop the ever problematic use of Group Policies when disabling the <i>"Do you want to format this drive?"</i> prompt.</span></li>
+				<li><span dir="ltr">Improve raw image partition (re)mount (courtesy of <b>Jared Hagel</b>).</span></li>
+				<li><span dir="ltr">Update embedded GRUB to version 2.16 and update libcdio to latest.</span></li>
+				<li><span dir="ltr">Update the official DBX URLs, since they were changed by Microsoft.</span></li>
+				<li><span dir="ltr">Address multiple vulnerabilities, courtesy of <b>@indep-arg</b>, <b>Andreas Fehlner</b>, <b>Adam Korczynski</b>, <b>Ramesh Adhikari</b>, <b>Holden Han</b> and <b>Abi Kasparov</b>.</span></li>
 			</ul></li>
 			<br/>
 <? if($bugfix):?>
